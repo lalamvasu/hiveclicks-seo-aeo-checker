@@ -1,0 +1,13 @@
+# HiveClicks Free SEO & AEO Checker
+
+> A free online website diagnostic tool by HiveClicks that audits any website across traditional Google SEO and modern Answer Engine Optimization (AEO) for ChatGPT, Perplexity AI, Claude, and Google AI Overviews.
+
+## Tool URL
+- [Free SEO & AEO Checker](https://audit.hiveclicks.com/): Run a free 30-second SEO and AEO audit and download an executive PDF report.
+
+## What It Audits
+- Traditional Google SEO: Title tags, meta descriptions, single H1 hierarchy, canonical tags, OpenGraph metadata, and image accessibility.
+- Answer Engine Optimization (AEO): AI crawler permissions (GPTBot, PerplexityBot, ClaudeBot), llms.txt readiness, JSON-LD structured data (Organization, FAQPage, Service), and direct-answer content formatting.
+
+## About HiveClicks
+- [HiveClicks Digital Marketing Agency](https://hiveclicks.com/): Full-service digital marketing, SEO, and Answer Engine Optimization (AEO) strategy for small and growing businesses.
