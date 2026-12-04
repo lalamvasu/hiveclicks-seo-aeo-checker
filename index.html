@@ -10,23 +10,23 @@
   <meta name="description" content="Free SEO and AEO checker tool. Audit your website for Google SEO rankings and Answer Engine Optimization (ChatGPT, Perplexity, Claude, AI Overviews). Download instant free PDF report.">
   <meta name="keywords" content="free seo checker, free aeo checker, seo checker, aeo checker, free seo audit, free aeo audit, answer engine optimization, seo and aeo tool, ai search optimization, website audit tool, google seo score, perplexity seo, chatgpt seo, llms.txt, hiveclicks">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/">
+  <link rel="canonical" href="https://audit.hiveclicks.com/">
   <link rel="icon" type="image/png" href="logo.png">
 
   <!-- Open Graph / Facebook / LinkedIn -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/">
+  <meta property="og:url" content="https://audit.hiveclicks.com/">
   <meta property="og:title" content="Free SEO & AEO Checker | Website SEO and AEO Audit Tool">
   <meta property="og:description" content="Audit your website for Google SEO and modern Answer Engine Optimization (AEO - ChatGPT, Perplexity, Claude, AI Overviews). Get an instant score & free downloadable PDF report.">
-  <meta property="og:image" content="https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/logo.png">
+  <meta property="og:image" content="https://audit.hiveclicks.com/logo.png">
   <meta property="og:site_name" content="HiveClicks">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/">
+  <meta name="twitter:url" content="https://audit.hiveclicks.com/">
   <meta name="twitter:title" content="Free SEO & AEO Checker | Website SEO & AEO Audit Tool">
   <meta name="twitter:description" content="Audit your website for Google SEO and modern Answer Engine Optimization (AEO - ChatGPT, Perplexity, Claude, AI Overviews). Instant scores and free PDF report.">
-  <meta name="twitter:image" content="https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/logo.png">
+  <meta name="twitter:image" content="https://audit.hiveclicks.com/logo.png">
 
   <!-- JSON-LD Structured Data: SoftwareApplication & WebApplication -->
   <script type="application/ld+json">
@@ -34,7 +34,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "HiveClicks Free SEO & AEO Checker",
-    "url": "https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/",
+    "url": "https://audit.hiveclicks.com/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -48,7 +48,7 @@
       "@type": "Organization",
       "name": "HiveClicks",
       "url": "https://hiveclicks.com/",
-      "logo": "https://kollijaswitha96-ai.github.io/hiveclicks-seo-aeo-checker/logo.png"
+      "logo": "https://audit.hiveclicks.com/logo.png"
     }
   }
   </script>
@@ -723,7 +723,7 @@
     </div>
   </div>
 
-  <!-- Global Footer with Discreet Admin Link -->
+  <!-- Global Footer -->
   <footer class="border-t border-white/10 bg-[#05080F] py-12 px-4 text-slate-400 text-xs">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
       <div class="flex items-center gap-3">
@@ -737,7 +737,6 @@
         <a href="https://hiveclicks.com/" target="_blank" class="hover:text-emerald-400 transition-colors">HiveClicks Services</a>
         <a href="#audit-tool" class="hover:text-emerald-400 transition-colors">Free SEO & AEO Checker</a>
         <a href="#faq" class="hover:text-emerald-400 transition-colors">SEO vs AEO</a>
-        <a href="admin.html" class="text-slate-500 hover:text-slate-300 transition-colors">Admin Portal</a>
         <span>© 2026 HiveClicks. All rights reserved.</span>
       </div>
     </div>
@@ -1374,20 +1373,39 @@
       doc.save(`HiveClicks_Audit_${currentAudit.domain.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
     }
 
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbylF5eOr16D4YsmQIjq1iw1kfmtb4hZq28kZWv9lCGcPcKJp_xNgXsjFVgQGReO699x6g/exec";
+
     function saveLocalLead(lead, audit) {
-      const records = JSON.parse(localStorage.getItem("hiveclicks_leads") || "[]");
-      records.unshift({
+      const payload = {
         id: "lead_" + Date.now(),
         date: new Date().toISOString(),
         name: lead.name,
         email: lead.email,
         company: lead.company,
         website: audit.domain,
+        overallGrade: audit.overallGrade,
         overallScore: audit.overallScore,
         seoScore: audit.seoScore,
         aeoScore: audit.aeoScore
-      });
-      localStorage.setItem("hiveclicks_leads", JSON.stringify(records));
+      };
+
+      // 1. Send lead directly to private Google Sheet
+      try {
+        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+
+      // 2. Keep local backup
+      try {
+        const records = JSON.parse(localStorage.getItem("hiveclicks_leads") || "[]");
+        records.unshift(payload);
+        localStorage.setItem("hiveclicks_leads", JSON.stringify(records));
+      } catch (e) {}
     }
   </script>
 </body>
